@@ -46,6 +46,11 @@ Tukaj v README (ikona svinčnika) izpolnite tabelo:
 
 Če ste uporabljali AI, dodajte kratek **dnevnik rabe AI**: datum, orodje, povzetek poziva, kaj ste prevzeli in kako ste preverili.
 
+Datum: 18. 12. 2026
+Orodje: ChatGPT
+
+Pri izdelavi vaje sem si pomagala s ChatGPT, predvsem pri razumevanju napak v JavaScriptu in dodajanju polja za lokacijo. AI mi je pomagal razložiti razliko med selektorjema id in class, shranjevanje podatkov v JSON ter razvrščanje dogodkov. Predlagane popravke kode sem vnesla v GitHub in delovanje preverjala v brskalniku. Pri težavah s shranjevanjem sem uporabila tudi DevTools in pregledala Local Storage. Vse tri začetne napake sem shranila v enem commitu namesto v treh ločenih.
+
 ## 5. Oddaja
 
 V Moodle (naloga »Vaja A«) do **23:59 na dan vaje** oddate povezavo do svojega repozitorija (`https://github.com/<vaše-uporabniško-ime>/dnevnik-dogodkov`). Upošteva se tudi prepozna oddaja. Oddana vaja prinese +0,25 k končni oceni.
