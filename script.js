@@ -10,6 +10,7 @@ const KLJUC = 'dogodki-vajaA';
 const obrazec = document.querySelector('#obrazec');
 const poljeNaziv = document.querySelector('#naziv');
 const poljeDatum = document.querySelector('#datum');
+const poljeLokacija = document.querySelector('#lokacija');
 const seznam = document.querySelector('#seznam');
 const stevec = document.querySelector('#stevec');
 const prazno = document.querySelector('#prazno');
@@ -28,8 +29,8 @@ function shrani() {
   localStorage.setItem(KLJUC, JSON.stringify(dogodki));
 }
 
-function dodajDogodek(naziv, datum) {
-  const dogodek = { id: Date.now(), naziv, datum };
+function dodajDogodek(naziv, datum, lokacija) {
+  const dogodek = { id: Date.now(), naziv, datum, lokacija };
   dogodki.push(dogodek);
   shrani();
   return dogodek;
@@ -55,7 +56,7 @@ function prikazi() {
     const vrstica = document.createElement('li');
 
     const besedilo = document.createElement('span');
-    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv}`;
+    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv} – ${d.lokacija || 'Brez lokacije'}`;
 
     const gumb = document.createElement('button');
     gumb.type = 'button';
@@ -77,7 +78,7 @@ function prikazi() {
 // Dogodek → funkcija → sprememba DOM
 obrazec.addEventListener('submit', (e) => {
   e.preventDefault();
-  dodajDogodek(poljeNaziv.value.trim(), poljeDatum.value);
+  dodajDogodek(poljeNaziv.value.trim(), poljeDatum.value, poljeLokacija.value.trim());
   obrazec.reset();
   poljeNaziv.focus();
   prikazi();
