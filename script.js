@@ -1,9 +1,10 @@
+
 // Dnevnik dogodkov – primer za predmet Spletno programiranje (AMEU, 2026/27)
 //
 // Stanje aplikacije je seznam dogodkov (spremenljivka dogodki).
 // Pravilo: najprej spremenimo stanje, ga shranimo, nato iz njega znova narišemo seznam (prikazi).
 
-const KLJUC = 'dogodki-vajaA';   // ime zapisa v localStorage
+const KLJUC = 'dogodki-vajaA';
 
 // Elementi strani (DOM), ki jih potrebujemo
 const obrazec = document.querySelector('#obrazec');
@@ -24,7 +25,7 @@ function nalozi() {
 
 // localStorage hrani samo besedilo, zato seznam pretvorimo v JSON.
 function shrani() {
-  localStorage.setItem(KLJUC, dogodki);
+  localStorage.setItem(KLJUC, JSON.stringify(dogodki));
 }
 
 function dodajDogodek(naziv, datum) {
@@ -48,13 +49,13 @@ function lepDatum(iso) {
 // Iz stanja nariše seznam: urejen po datumu, najprej najzgodnejši.
 function prikazi() {
   seznam.replaceChildren();
-  const urejeni = [...dogodki].sort((a, b) => a.naziv.localeCompare(b.naziv));
+  const urejeni = [...dogodki].sort((a, b) => a.datum.localeCompare(b.datum));
 
   for (const d of urejeni) {
     const vrstica = document.createElement('li');
 
     const besedilo = document.createElement('span');
-    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv}`;   // textContent: vnos ostane besedilo
+    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv}`;
 
     const gumb = document.createElement('button');
     gumb.type = 'button';
@@ -75,7 +76,7 @@ function prikazi() {
 
 // Dogodek → funkcija → sprememba DOM
 obrazec.addEventListener('submit', (e) => {
-  e.preventDefault();                       // brez tega bi brskalnik poslal obrazec in osvežil stran
+  e.preventDefault();
   dodajDogodek(poljeNaziv.value.trim(), poljeDatum.value);
   obrazec.reset();
   poljeNaziv.focus();
