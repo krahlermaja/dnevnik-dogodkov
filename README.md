@@ -40,9 +40,9 @@ Tukaj v README (ikona svinčnika) izpolnite tabelo:
 
 | Napaka | Vzrok | Popravek | Kako sem preveril |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 |	Napačen selektor HTML-elementa. |.seznam sem zamenjala z #seznam. | Preverila sem Console in dodajanje dogodka.|
+| 2 | 	Podatki niso bili pretvorjeni v JSON pred shranjevanjem.| Uporabila sem JSON.stringify(dogodki).| Pregledala sem Local Storage, odstranila neveljavni zapis in ponovno preizkusila shranjevanje.|
+| 3 |Dogodki so se razvrščali po nazivu namesto po datumu. | a.naziv in b.naziv sem zamenjala z a.datum in b.datum.|Dodam dogodke z različnimi datumi in preverim njihov vrstni red. |
 
 Če ste uporabljali AI, dodajte kratek **dnevnik rabe AI**: datum, orodje, povzetek poziva, kaj ste prevzeli in kako ste preverili.
 
